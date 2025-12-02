@@ -78,9 +78,11 @@ class VLLMLanguageModel(base_model.BaseLanguageModel):
                 "OpenAI package is required for API server mode. Please run: pip install openai"
             )
 
+        api_key = kwargs.get("api_key", "dummy")
+
         self._client = openai.OpenAI(
             base_url=base_url,
-            api_key="dummy",  # vLLM doesn't require real API key
+            api_key=api_key,  # vLLM doesn't require real API key
         )
 
         # Get available models from the server
